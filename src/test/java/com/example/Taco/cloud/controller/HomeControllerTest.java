@@ -15,7 +15,7 @@ import static
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 
 
-@WebMvcTest(HomeController.class)
+
 public class HomeControllerTest {
 
     @Autowired
