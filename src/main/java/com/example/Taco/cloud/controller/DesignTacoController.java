@@ -1,12 +1,10 @@
 package com.example.Taco.cloud.controller;
 
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.ArrayList;
-import java.util.stream.Collectors;
+import java.util.List;
 
-import com.example.Taco.cloud.model.TacoOrder;
+import com.example.Taco.cloud.model.*;
 import com.example.Taco.cloud.repository.IngredientRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,9 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import lombok.extern.slf4j.Slf4j;
-import com.example.Taco.cloud.model.Ingredient;
 import com.example.Taco.cloud.model.Ingredient.Type;
-import com.example.Taco.cloud.model.Taco;
 
 @Slf4j
 @Controller
@@ -89,7 +85,7 @@ public class DesignTacoController {
             return "design";
         }
 
-        tacoorder.addTaco(taco);
+        tacoorder.addTaco(TacoUDRUtils.toTacoUDT(taco));
         log.info("Processing taco :- {}", taco);
         return "redirect:/orders/current";
 
