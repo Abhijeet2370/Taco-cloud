@@ -85,7 +85,7 @@ public class DesignTacoController {
             return "design";
         }
 
-        tacoorder.addTaco(TacoUDRUtils.toTacoUDT(taco));
+        tacoorder.addTaco(taco);
         log.info("Processing taco :- {}", taco);
         return "redirect:/orders/current";
 

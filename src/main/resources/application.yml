@@ -6,17 +6,8 @@ spring:
     name: tacocloud
   thymeleaf:
     cache: false
-
-  cassandra:
-    contact-points: 127.0.0.1
-    port: 9042
-    local-datacenter: datacenter1
-    keyspace-name: tacocloud
-    schema-action: create-if-not-exists
-
-datastax-java-driver:
-  basic:
-    request:
-      timeout: 60 seconds
-  load-balancing-policy:
-    local-datacenter: datacenter1
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: tacocloudd
